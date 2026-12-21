@@ -1,10 +1,14 @@
 # Webiost Capacity Planner
 
-A small offline Python tool for two hosting decisions. How much headroom does one application need? How much storage do separate client accounts need together?
+Offline Python tools for hosting decisions. How much headroom does one application need? How much storage do separate client accounts need together?
 
 The distinction matters. Adding disk usage across days counts the same files repeatedly. Taking the largest of several client accounts ignores every other client. The two commands below use different CSV layouts to prevent that mix-up.
 
 Use Python 3.9 or newer. There are no dependencies, network calls, sign-ins or uploads. Download the files and run the commands from the project directory. Keep real usage exports out of public repositories. The examples below use invented measurements.
+
+## Budget for a WordPress migration
+
+Use the [migration worksheet](wordpress-migration.md) to separate live site storage, preview copies and mail. Run `python migration.py migration-example.csv --growth 20` to check the worked example.
 
 ## Size one application
 
