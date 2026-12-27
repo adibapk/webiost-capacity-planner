@@ -37,4 +37,10 @@ For a worked plan comparison, enter two sites and 20 GB into [Webiost’s WordPr
 
 A storage estimate cannot establish that your copy works. Check the latest order number and inspect one recent upload on the preview. If live orders have continued, agree a final sync before switching. Use the [WordPress move and rollback checklist](https://webiost.com/migrate-hosting/#wordpress-move) to record the handover. See also the [official WordPress migration guide](https://developer.wordpress.org/advanced-administration/upgrade/migrating/).
 
+## Rehearse a rollback before changing DNS
+
+Suppose a shop preview contains order 218 but the live shop now shows order 221. Freeze the cutover, not the live checkout. Confirm the latest payment and order records with the shop owner. Have the migration operator include the missing changes in the final sync. Order numbers alone cannot prove three sales because sequences can have gaps.
+
+Record the source database, mail provider, DNS owner and rollback contact in the [migration inventory](https://webiost.com/migrate-hosting/#migration-inventory). Keep the source intact until the owner verifies a recent order, an upload and the agreed mail route. If the new site has already accepted writes, reconcile those changes before switching back. A DNS reversal alone can leave two different order histories.
+
 Published by Webiost. The linked plan and migration examples are our own. The script does not contact a hosting provider, change DNS or place orders.

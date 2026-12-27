@@ -5,3 +5,4 @@ __pycache__/
 !clients.csv
 .env*
 !migration-example.csv
+!load-example.csv

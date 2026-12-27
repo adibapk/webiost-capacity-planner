@@ -1,0 +1,11 @@
+series,outcome,ttfb_ms
+before,ok,420
+before,ok,460
+before,ok,440
+before,ok,440
+before,ok,440
+after,ok,340
+after,reset,
+after,ok,310
+after,quic,
+after,ok,320

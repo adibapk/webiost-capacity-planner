@@ -10,6 +10,27 @@ Use Python 3.9 or newer. There are no dependencies, network calls, sign-ins or u
 
 Use the [migration worksheet](wordpress-migration.md) to separate live site storage, preview copies and mail. Run `python migration.py migration-example.csv --growth 20` to check the worked example.
 
+## Did the new host get faster or did slow visits disappear?
+
+Take five measurements before a move and five after. Keep the URL, network, device, cache state and test window comparable. Record **every first attempt**, including failures. Put retries and warm visits in separate series. Do not paste browser logs, cookies, account names or URLs into a shared CSV.
+
+```sh
+python reliability.py load-example.csv
+```
+
+The fictional [sample data](load-example.csv) illustrates a misleading improvement.
+
+| Series | Successful page loads | Median TTFB of successful loads | Failed attempts |
+| --- | ---: | ---: | --- |
+| Before | 5 of 5 | 440 ms | None |
+| After | 3 of 5 | 320 ms | One reset and one QUIC error |
+
+The median fell by 27.3%, yet two visitors out of five in this example never received a usable page. Keep the old host available while investigating. Five attempts illustrate the calculation. They cannot establish a provider's uptime.
+
+For a browser cross-check, use the [three-reading TTFB comparison](https://webiost.com/blog/hosting-performance-before-you-move/#speed-comparison) with 420, 460, 440 and 340, 310, 320. This reproduces the two medians. The CSV adds the missing failure counts. Keep the full sample when making a decision.
+
+In a local copy, name each series and record the outcome as `ok`, `reset`, `quic`, `timeout`, `http_error` or `other`. For a successful page use the elapsed time in milliseconds from navigation start to the first response byte. Leave the last column empty on failure. A failed visit is never a zero millisecond load. A series with no successes has no median. Do not mix first-byte times with page render times.
+
 ## Size one application
 
 ```sh
